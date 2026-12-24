@@ -1,0 +1,272 @@
+{
+  "admin": null,
+  "bookingSeq": 1001,
+  "bookings": [],
+  "gallery": [
+    {
+      "id": "design-0",
+      "seed_key": "seed-0",
+      "image_name": "ROYAL DULHAN FULL HAND",
+      "image_url": "/src/assets/images/mehendi_bridal_full_1798028242742.jpg",
+      "back_url": "/src/assets/images/mehendi_bridal_full_1798028242742.jpg",
+      "category": "Bridal Mehendi",
+      "tags": [
+        "BRIDAL",
+        "TRADITIONAL",
+        "FRONT HAND",
+        "FULL HAND"
+      ],
+      "description": "Intricate dulhan portraiture framed by lotus mandalas, fine jali latticework and symmetrical peacock motifs.",
+      "zoom": 1.06,
+      "x": 0,
+      "y": 0.02,
+      "back_zoom": 1.85,
+      "back_x": 0,
+      "back_y": -0.06,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-1",
+      "seed_key": "seed-1",
+      "image_name": "ARABIC LOTUS TRAIL",
+      "image_url": "/src/assets/images/mehendi_arabic_flow_1798028242640.jpg",
+      "back_url": "/src/assets/images/mehendi_arabic_flow_1798028242640.jpg",
+      "category": "Arabic Mehendi",
+      "tags": [
+        "ARABIC",
+        "FRONT HAND"
+      ],
+      "description": "Bold shaded lotus petals flowing diagonally across the palm and wrist with graceful negative space.",
+      "zoom": 1.04,
+      "x": 0,
+      "y": 0.01,
+      "back_zoom": 1.9,
+      "back_x": 0.05,
+      "back_y": 0.14,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-2",
+      "seed_key": "seed-2",
+      "image_name": "RAJASTHANI JALI BRIDAL",
+      "image_url": "/src/assets/images/mehendi_traditional_rajasthani_1798028242169.jpg",
+      "back_url": "/src/assets/images/mehendi_traditional_rajasthani_1798028242169.jpg",
+      "category": "Traditional Mehendi",
+      "tags": [
+        "BRIDAL",
+        "TRADITIONAL",
+        "FRONT HAND",
+        "FULL HAND"
+      ],
+      "description": "Heritage Rajasthani palms woven with fine jali grids, royal elephant borders and temple arched cuffs.",
+      "zoom": 1.06,
+      "x": 0,
+      "y": 0.02,
+      "back_zoom": 1.95,
+      "back_x": 0,
+      "back_y": -0.08,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-3",
+      "seed_key": "seed-3",
+      "image_name": "MINIMAL BOTANICAL VINE",
+      "image_url": "/src/assets/images/mehendi_minimal_back_1798028243948.jpg",
+      "back_url": "/src/assets/images/mehendi_minimal_back_1798028243948.jpg",
+      "category": "Minimal Mehendi",
+      "tags": [
+        "MINIMAL",
+        "BACK HAND"
+      ],
+      "description": "A slender leafing vine sweeping down the wrist with a delicate crescent and airy finger dotwork.",
+      "zoom": 1.06,
+      "x": 0,
+      "y": 0,
+      "back_zoom": 1.85,
+      "back_x": 0.04,
+      "back_y": 0.1,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-4",
+      "seed_key": "seed-4",
+      "image_name": "ENGAGEMENT LOTUS CUFFS",
+      "image_url": "/src/assets/images/mehendi_engagement_hands_1798028243620.jpg",
+      "back_url": "/src/assets/images/mehendi_engagement_hands_1798028243620.jpg",
+      "category": "Engagement Mehendi",
+      "tags": [
+        "ENGAGEMENT",
+        "BACK HAND",
+        "ARABIC"
+      ],
+      "description": "Scalloped floral cuffs centered around shaded lotus medallions and fine lacework fingertips.",
+      "zoom": 1.08,
+      "x": 0,
+      "y": 0,
+      "back_zoom": 1.92,
+      "back_x": 0.08,
+      "back_y": 0.06,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-5",
+      "seed_key": "seed-5",
+      "image_name": "BRIDAL TEMPLE FEET",
+      "image_url": "/src/assets/images/mehendi_feet_bridal_1798028245808.jpg",
+      "back_url": "/src/assets/images/mehendi_feet_bridal_1798028245808.jpg",
+      "category": "Feet Mehendi",
+      "tags": [
+        "BRIDAL",
+        "TRADITIONAL",
+        "FEET MEHENDI"
+      ],
+      "description": "Symmetrical ankle domes paired with paisley arches and delicate floral rings across both bridal feet.",
+      "zoom": 1.06,
+      "x": 0,
+      "y": 0,
+      "back_zoom": 1.85,
+      "back_x": 0.02,
+      "back_y": 0.14,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-6",
+      "seed_key": "seed-6",
+      "image_name": "PEACOCK MANDALA PALMS",
+      "image_url": "/src/assets/images/mehendi_traditional_rajasthani_1798028242169.jpg",
+      "back_url": "/src/assets/images/mehendi_bridal_full_1798028242742.jpg",
+      "category": "Front Hand",
+      "tags": [
+        "TRADITIONAL",
+        "BRIDAL",
+        "FRONT HAND",
+        "FULL HAND"
+      ],
+      "description": "Twin royal peacocks set below intricate checks, finished with heritage arches along each wrist.",
+      "zoom": 1.38,
+      "x": 0,
+      "y": 0.18,
+      "back_zoom": 1.5,
+      "back_x": 0,
+      "back_y": 0.18,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-7",
+      "seed_key": "seed-7",
+      "image_name": "CRESCENT ARABIC FLOW",
+      "image_url": "/src/assets/images/mehendi_arabic_backhand_1798029232397.jpg",
+      "back_url": "/src/assets/images/mehendi_arabic_backhand_1798029232397.jpg",
+      "category": "Back Hand",
+      "tags": [
+        "ARABIC",
+        "MINIMAL",
+        "BACK HAND"
+      ],
+      "description": "Modern Arabic florals sculpted along the back of the hand with fine leaves and airy spacing.",
+      "zoom": 1.08,
+      "x": 0,
+      "y": 0.02,
+      "back_zoom": 1.85,
+      "back_x": 0.04,
+      "back_y": 0.06,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-8",
+      "seed_key": "seed-8",
+      "image_name": "SAFFRON RING CEREMONY",
+      "image_url": "/src/assets/images/mehendi_engagement_hands_1798028243620.jpg",
+      "back_url": "/src/assets/images/mehendi_engagement_hands_1798028243620.jpg",
+      "category": "Engagement Mehendi",
+      "tags": [
+        "ENGAGEMENT",
+        "BRIDAL",
+        "BACK HAND",
+        "FULL HAND"
+      ],
+      "description": "Designed to frame your engagement ring with fine petal medallions and lacework wrist bands.",
+      "zoom": 1.4,
+      "x": 0.06,
+      "y": -0.1,
+      "back_zoom": 1.85,
+      "back_x": -0.06,
+      "back_y": 0.12,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-9",
+      "seed_key": "seed-9",
+      "image_name": "DAINTY FINGER CRESCENT",
+      "image_url": "/src/assets/images/mehendi_minimal_back_1798028243948.jpg",
+      "back_url": "/src/assets/images/mehendi_minimal_back_1798028243948.jpg",
+      "category": "Minimal Mehendi",
+      "tags": [
+        "MINIMAL",
+        "BACK HAND"
+      ],
+      "description": "Subtle modern botanicals for intimate celebrations, sangeet nights and festive gatherings.",
+      "zoom": 1.45,
+      "x": 0,
+      "y": -0.22,
+      "back_zoom": 1.12,
+      "back_x": 0,
+      "back_y": 0.02,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-10",
+      "seed_key": "seed-10",
+      "image_name": "PAYAL ANKLE ADORNMENT",
+      "image_url": "/src/assets/images/mehendi_feet_bridal_1798028245808.jpg",
+      "back_url": "/src/assets/images/mehendi_feet_bridal_1798028245808.jpg",
+      "category": "Feet Mehendi",
+      "tags": [
+        "FEET MEHENDI",
+        "TRADITIONAL"
+      ],
+      "description": "Ornate anklet-inspired borders with fine dotting and geometric temple patterns for celebrations.",
+      "zoom": 1.48,
+      "x": 0.04,
+      "y": 0.22,
+      "back_zoom": 1.48,
+      "back_x": -0.02,
+      "back_y": -0.22,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    },
+    {
+      "id": "design-11",
+      "seed_key": "seed-11",
+      "image_name": "DULHAN STORY FOREARMS",
+      "image_url": "/src/assets/images/mehendi_bridal_full_1798028242742.jpg",
+      "back_url": "/src/assets/images/mehendi_traditional_rajasthani_1798028242169.jpg",
+      "category": "Full Hand",
+      "tags": [
+        "BRIDAL",
+        "TRADITIONAL",
+        "FRONT HAND",
+        "FULL HAND"
+      ],
+      "description": "Custom wedding storyline blending bride and groom figurines with delicate lotus wrist borders.",
+      "zoom": 1.5,
+      "x": 0,
+      "y": -0.18,
+      "back_zoom": 1.5,
+      "back_x": 0,
+      "back_y": -0.12,
+      "is_uploaded": false,
+      "created_at": "2026-12-24T09:13:09.826Z"
+    }
+  ]
+}

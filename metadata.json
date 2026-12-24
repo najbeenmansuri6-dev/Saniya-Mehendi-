@@ -1,0 +1,6 @@
+{
+  "name": "ORVEL Fragrance Library",
+  "description": "A quiet fragrance store where every bottle sits in an oval and opens to show what it is made of.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1400 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("https://fonts.gstatic.com/s/cinzel/v26/8vIU7ww63mVu7gtR-kwKxNvkNOjw-uTnfY3lDQ.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcgWZq5vBM.woff2") format("woff2");
+}
+
+:root {
+  --bg: #F7F2EF;
+  --oval: #E6D0C8;
+  --primary: #354B35;
+  --secondary: #6C533D;
+  --terracotta: #B77C65;
+  --accent: #354B35;
+  --ink: #241B15;
+  --hairline: rgba(36, 27, 21, 0.72);
+  --divider: rgba(36, 27, 21, 0.28);
+  --thumb: #C9B2A5;
+  --panel-start: rgb(165, 141, 128);
+  --cursor-ring: #8B8078;
+  --cursor-fill: rgba(200, 185, 176, 0.55);
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: none;
+  color: var(--ink);
+  user-select: text;
+}
+
+/* Custom ring cursor hides system cursor on fine pointer devices only */
+@media (pointer: fine) {
+  body.has-ring-cursor,
+  body.has-ring-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Global focus ring */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.orvel-oval-btn:focus-visible {
+  border-radius: 50%;
+}
+
+/* Scrollbar styling inside Gallery, Detail, and editorial views */
+.orvel-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--thumb) transparent;
+}
+
+.orvel-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.orvel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.orvel-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--thumb);
+  border-radius: 9999px;
+}
+
+.orvel-app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+/* Solid panel background layer: strictly behind hairline, ovals, and words */
+.orvel-panel-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background-color: var(--bg);
+  pointer-events: none;
+  will-change: transform, background-color;
+}
+
+/* View layers */
+.orvel-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: transparent;
+  will-change: transform;
+}
+
+.orvel-view[data-view="product"] {
+  background-color: var(--bg);
+}
+
+.orvel-view[data-active="false"] {
+  pointer-events: none;
+}
+
+/* Navbar */
+.orvel-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.orvel-nav-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.orvel-nav-btn {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  min-width: 24px;
+  padding: 4px 2px;
+  transform: translateY(-50%);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.orvel-nav-btn:hover {
+  color: var(--primary);
+}
+
+.orvel-nav-btn[aria-current="page"] {
+  color: var(--primary);
+}
+
+.orvel-nav-btn.is-cta {
+  background-color: var(--primary);
+  color: var(--bg);
+  border-radius: 9999px;
+  padding: 0 18px;
+  min-height: 32px;
+  letter-spacing: 0.14em;
+}
+
+.orvel-nav-btn.is-cta:hover {
+  background-color: var(--secondary);
+  color: var(--bg);
+}
+
+.orvel-nav-links {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.orvel-nav-links .orvel-nav-btn {
+  position: relative;
+  transform: none;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+/* Mobile / Tablet Menu Drawer */
+.orvel-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 28px 36px;
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+  will-change: transform, background-color;
+}
+
+.orvel-drawer.is-open {
+  pointer-events: auto;
+}
+
+.orvel-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 48px;
+}
+
+.orvel-drawer-link {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 6vw, 44px);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--divider);
+  width: 100%;
+}
+
+.orvel-drawer-link:hover {
+  color: var(--terracotta);
+}
+
+/* Shared hairline: above page bg, behind ovals and category words */
+.orvel-hairline-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.orvel-hairline-seg {
+  position: fixed;
+  top: 0;
+  height: 1px;
+  background-color: var(--hairline);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Bottom filter pill bar (used on Gallery view) */
+.orvel-filter-bar {
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: opacity, transform;
+}
+
+.orvel-filter-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border: 1px solid var(--ink);
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.orvel-filter-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  min-height: 30px;
+}
+
+/* Home Hero Strip (quiet editorial top & bottom CTA around the live category stack) */
+.orvel-home-hero {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  text-align: center;
+  pointer-events: none;
+  width: min(92vw, 760px);
+}
+
+.orvel-home-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.orvel-home-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: 0.14em;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
+.orvel-home-footer-cta {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(92vw, 780px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.orvel-home-intro {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  max-width: 660px;
+}
+
+.orvel-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.orvel-pill-primary,
+.orvel-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  min-height: 38px;
+  padding: 0 24px;
+  font-size: 12px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.orvel-pill-primary {
+  background-color: var(--primary);
+  color: var(--bg);
+  border: 1px solid var(--primary);
+}
+
+.orvel-pill-primary:hover {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--bg);
+}
+
+.orvel-pill-outline {
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.orvel-pill-outline:hover {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Ring cursor */
+.orvel-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 200;
+  border: 2px solid var(--cursor-ring);
+  border-radius: 9999px;
+  background: transparent;
+  opacity: 0;
+  will-change: transform, background-color, opacity;
+  transform: translate3d(-100px, -100px, 0);
+}
+
+/* Oval component (100% original mechanics preserved) */
+.orvel-oval-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.orvel-oval-wrap.is-hovered {
+  z-index: 40;
+}
+
+.orvel-oval-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.orvel-oval-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--oval);
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.orvel-oval-photo {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.orvel-oval-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orvel-oval-svg text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  fill: var(--primary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.orvel-oval-family-mask {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orvel-oval-family {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transform: translateY(110%);
+}
+
+.orvel-oval-price {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Categories view */
+.orvel-cat-words {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.orvel-cat-word-wrap {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.orvel-cat-word {
+  border: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--primary);
+  white-space: nowrap;
+  text-transform: uppercase;
+  pointer-events: auto;
+  display: block;
+  padding: 2px 6px;
+  min-height: 24px;
+  will-change: transform, clip-path, opacity;
+}
+
+.orvel-cat-ovals {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.orvel-cat-hint {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--terracotta);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Gallery (Products) view */
+.orvel-prod-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.orvel-prod-title-mask {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.orvel-prod-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.orvel-subfilters {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: auto;
+  will-change: opacity, transform;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 8px;
+}
+
+.orvel-subfilters::-webkit-scrollbar {
+  display: none;
+}
+
+.orvel-subfilter-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  height: 32px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.orvel-subfilter-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background-color: var(--primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.34, 0.3, 1);
+  pointer-events: none;
+}
+
+.orvel-subfilter-btn[aria-pressed="true"] .orvel-subfilter-line {
+  transform: scaleX(1);
+}
+
+.orvel-add-design-trigger {
+  position: fixed;
+  z-index: 35;
+  border: 1px solid var(--divider);
+  background: var(--bg);
+  color: var(--primary);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 0 14px;
+  height: 30px;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.orvel-add-design-trigger:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.orvel-grid-scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  touch-action: pan-y;
+}
+
+.orvel-grid-canvas {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.orvel-empty-state {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--secondary);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+}
+
+/* Design Detail (Product) view */
+.orvel-detail-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.orvel-path-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg);
+  z-index: 32;
+  pointer-events: none;
+}
+
+.orvel-path-btn {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: auto;
+  min-height: 24px;
+  padding: 4px 2px;
+  transform: translateY(-50%);
+  will-change: transform, opacity;
+}
+
+.orvel-detail-col {
+  position: relative;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  will-change: opacity, transform;
+}
+
+.orvel-detail-swap {
+  transition: opacity 0.22s ease;
+  will-change: opacity;
+}
+
+.orvel-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orvel-detail-price {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--primary);
+}
+
+.orvel-add-btn {
+  border: 0;
+  background-color: var(--primary);
+  color: var(--bg);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  transition: background-color 0.25s ease;
+}
+
+.orvel-add-btn:hover {
+  background-color: var(--secondary);
+}
+
+.orvel-detail-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--divider);
+}
+
+.orvel-notes-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--secondary);
+}
+
+.orvel-detail-copy {
+  letter-spacing: 0.13em;
+  line-height: 1.65;
+}
+
+.orvel-mini-ovals {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.orvel-mini-oval-btn {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.orvel-mini-oval-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+
+.orvel-mini-oval-btn[aria-pressed="true"]::after {
+  border-color: var(--primary);
+}
+
+.orvel-mini-oval-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--oval);
+}
+
+.orvel-mini-oval-photo {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.orvel-detail-heading {
+  color: var(--primary);
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+}
+
+.orvel-detail-info {
+  letter-spacing: 0.13em;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.orvel-remove-btn {
+  border: 0;
+  background: transparent;
+  color: var(--terracotta);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-decoration: underline;
+  align-self: flex-start;
+  padding: 4px 0;
+}
+
+/* Editorial Content Views: Booking, Reviews, About, Contact */
+.orvel-page-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 104px clamp(20px, 5vw, 72px) 48px;
+}
+
+.orvel-page-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.orvel-page-head {
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orvel-page-kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--terracotta);
+}
+
+.orvel-page-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 4.4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  text-wrap: balance;
+}
+
+.orvel-page-desc {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  line-height: 1.65;
+  color: var(--secondary);
+  max-width: 680px;
+}
+
+.orvel-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .orvel-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.orvel-oval-showcase {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 28px;
+}
+
+.orvel-oval-showcase-frame {
+  position: relative;
+  width: min(420px, 86vw);
+  height: min(610px, 125vw);
+}
+
+/* Booking Form */
+.orvel-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+}
+
+@media (max-width: 640px) {
+  .orvel-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.orvel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orvel-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.orvel-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--primary);
+}
+
+.orvel-input,
+.orvel-select,
+.orvel-textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  padding: 10px 2px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border-radius: 0;
+  transition: border-color 0.2s ease;
+}
+
+.orvel-input:focus,
+.orvel-select:focus,
+.orvel-textarea:focus {
+  border-bottom-color: var(--primary);
+  outline: none;
+}
+
+.orvel-textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.orvel-form-note {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.orvel-form-error {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  color: var(--terracotta);
+}
+
+.orvel-wa-ready {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orvel-booking-id-box {
+  background-color: #FEF3C7;
+  border: 1px solid #D97706;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orvel-booking-id-value {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.6vw, 26px);
+  letter-spacing: 0.08em;
+  color: #92400E;
+}
+
+.orvel-status-section {
+  border-top: 1px solid var(--hairline);
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.orvel-status-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 3.2vw, 38px);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.orvel-status-card {
+  margin-top: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--divider);
+}
+
+.orvel-status-card.is-pending {
+  background-color: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
+}
+
+.orvel-status-card.is-confirmed {
+  background-color: #E6F2EA;
+  border-color: #354B35;
+  color: #24452B;
+}
+
+.orvel-status-card.is-cancelled {
+  background-color: #FDECEC;
+  border-color: #B91C1C;
+  color: #9B2C2C;
+}
+
+.orvel-status-badge {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.orvel-status-message {
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.orvel-status-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px 20px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(36, 27, 21, 0.14);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
+}
+
+/* Reviews Grid */
+.orvel-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+@media (max-width: 960px) {
+  .orvel-reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .orvel-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.orvel-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0;
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+}
+
+.orvel-review-stars {
+  color: var(--terracotta);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+}
+
+.orvel-review-text {
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-transform: none;
+}
+
+.orvel-review-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.orvel-review-author {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+}
+
+.orvel-review-type {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--secondary);
+}
+
+/* Contact Details */
+.orvel-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.orvel-contact-item {
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orvel-contact-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--terracotta);
+}
+
+.orvel-contact-value {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+/* Editorial Footer */
+.orvel-footer {
+  margin-top: 24px;
+  border-top: 1px solid var(--hairline);
+  padding: 36px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.orvel-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.orvel-footer-brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--primary);
+  letter-spacing: 0.14em;
+}
+
+.orvel-footer-tagline {
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  line-height: 1.6;
+  color: var(--secondary);
+  margin-top: 8px;
+  max-width: 340px;
+}
+
+.orvel-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.orvel-footer-meta a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.orvel-footer-meta a:hover {
+  text-decoration: underline;
+}
+
+.orvel-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.orvel-footer-link {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  padding: 4px 0;
+}
+
+.orvel-footer-link:hover {
+  color: var(--primary);
+}
+
+.orvel-footer-copy {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--secondary);
+}
+
+/* Upload Modal Sheet (Add Design / Add Review) */
+.orvel-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(36, 27, 21, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.orvel-sheet {
+  background-color: var(--bg);
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px 28px;
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.orvel-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 14px;
+}
+
+.orvel-sheet-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+}
+
+.orvel-sheet-close {
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  padding: 4px 8px;
+}
+
+/* Preload hidden layer */
+.orvel-preload {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0.01;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvel-subfilter-line,
+  .orvel-detail-swap,
+  .orvel-mini-oval-btn::after,
+  .orvel-pill-primary,
+  .orvel-pill-outline {
+    transition: none !important;
+  }
+}
