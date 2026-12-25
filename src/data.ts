@@ -3,8 +3,8 @@ export const BRAND = {
   shortName: 'SANIYA MEHENDI ART',
   location: 'AHMEDABAD, SARKHEJ, GUJARAT, INDIA.',
   locationShort: 'AHMEDABAD, SARKHEJ, GUJARAT.',
-  whatsappDisplay: '+91 91065 56324',
-  whatsappUrl: 'https://wa.me/919106556324',
+  whatsappDisplay: '+91 91065 53624',
+  whatsappUrl: 'https://wa.me/919106553624',
   instagramHandle: '@saniya.mehndi.art',
   instagramUrl: 'https://www.instagram.com/saniya.mehndi.art?bqrl=Y3hkMzJ2bmhlMHFm',
 };
