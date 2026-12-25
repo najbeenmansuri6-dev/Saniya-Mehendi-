@@ -8,7 +8,7 @@ import {
   isServerSupabaseConfigured,
   isSupabaseAdminConfigured,
   supabaseSessionMiddleware,
-} from '../src/lib/supabase/server';
+} from '../src/lib/supabase/server.js';
 
 type BookingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED';
 

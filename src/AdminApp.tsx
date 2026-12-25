@@ -337,9 +337,15 @@ export default function AdminApp() {
         credentials: 'same-origin',
         body: JSON.stringify({ email, password }),
       });
-      const data = (await resp.json().catch(() => ({}))) as { token?: string; email?: string; error?: string };
-      if (!resp.ok || !data.token) {
-        setAuthError(data.error || 'Authentication failed. Please check your credentials.');
+      const data = (await resp.json().catch(() => null)) as { token?: string; email?: string; error?: string } | null;
+      if (!resp.ok || !data?.token) {
+        if (data?.error) {
+          setAuthError(data.error);
+        } else if (!resp.ok) {
+          setAuthError(`Server error (${resp.status}) while signing in. Please try again.`);
+        } else {
+          setAuthError('Authentication failed. Please check your credentials.');
+        }
         return;
       }
       setToken(data.token);
