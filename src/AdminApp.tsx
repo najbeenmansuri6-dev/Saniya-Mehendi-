@@ -12,6 +12,7 @@ import {
   MessageCircle,
   Pencil,
   Search,
+  Settings,
   Trash2,
   Upload,
   X,
@@ -43,7 +44,7 @@ interface BookingCounts {
   cancelled: number;
 }
 
-type AdminSection = 'dashboard' | 'all' | 'pending' | 'confirmed' | 'cancelled' | 'gallery';
+type AdminSection = 'dashboard' | 'all' | 'pending' | 'confirmed' | 'cancelled' | 'gallery' | 'settings';
 
 interface QueuedUploadItem {
   localId: string;
@@ -186,6 +187,16 @@ export default function AdminApp() {
   const [deleteTarget, setDeleteTarget] = useState<GalleryApiItem | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
 
+  // Account Settings state
+  const [currentPwdInput, setCurrentPwdInput] = useState('');
+  const [newEmailInput, setNewEmailInput] = useState('');
+  const [newPwdInput, setNewPwdInput] = useState('');
+  const [confirmNewPwdInput, setConfirmNewPwdInput] = useState('');
+  const [showAccountPwds, setShowAccountPwds] = useState(false);
+  const [accountBusy, setAccountBusy] = useState(false);
+  const [accountError, setAccountError] = useState('');
+  const [accountSuccess, setAccountSuccess] = useState('');
+
   // Ensure normal cursor & scrolling when inside /admin
   useEffect(() => {
     document.body.classList.remove('has-ring-cursor');
@@ -297,7 +308,7 @@ export default function AdminApp() {
     if (!isAuthed) return;
     if (activeSection === 'gallery') {
       void loadGallery();
-    } else {
+    } else if (activeSection !== 'settings') {
       void loadBookings({
         status: currentStatusQuery,
         search: searchQuery.trim(),
@@ -557,6 +568,72 @@ export default function AdminApp() {
     }
   };
 
+  const handleUpdateAccount = async (e: FormEvent) => {
+    e.preventDefault();
+    setAccountError('');
+    setAccountSuccess('');
+
+    const trimmedNewEmail = newEmailInput.trim().toLowerCase();
+    if (!currentPwdInput) {
+      setAccountError('Please enter your current password to confirm changes.');
+      return;
+    }
+    if (!trimmedNewEmail && !newPwdInput) {
+      setAccountError('Enter a new email address or a new password to update.');
+      return;
+    }
+    if (trimmedNewEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedNewEmail)) {
+      setAccountError('Please enter a valid email address (for example, name@gmail.com).');
+      return;
+    }
+    if (newPwdInput) {
+      if (newPwdInput.length < 8) {
+        setAccountError('New password must be at least 8 characters long.');
+        return;
+      }
+      if (newPwdInput !== confirmNewPwdInput) {
+        setAccountError('New passwords do not match.');
+        return;
+      }
+    }
+
+    setAccountBusy(true);
+    try {
+      const resp = await authFetch('/api/admin/auth/account', {
+        method: 'POST',
+        body: JSON.stringify({
+          currentPassword: currentPwdInput,
+          newEmail: trimmedNewEmail || undefined,
+          newPassword: newPwdInput || undefined,
+        }),
+      });
+      const data = (await resp.json().catch(() => null)) as {
+        ok?: boolean;
+        email?: string;
+        token?: string;
+        message?: string;
+        error?: string;
+      } | null;
+
+      if (!resp.ok || !data?.ok) {
+        setAccountError(data?.error || `Could not update account details (${resp.status}).`);
+        return;
+      }
+
+      if (data.email) setAdminEmail(data.email);
+      if (data.token) setToken(data.token);
+      setCurrentPwdInput('');
+      setNewEmailInput('');
+      setNewPwdInput('');
+      setConfirmNewPwdInput('');
+      setAccountSuccess(data.message || 'Admin login details updated successfully.');
+    } catch {
+      setAccountError('Network error while updating account details.');
+    } finally {
+      setAccountBusy(false);
+    }
+  };
+
   // --- Unauthenticated Gate (Login or One-Time Setup) ---
   if (!isAuthed) {
     return (
@@ -676,6 +753,7 @@ export default function AdminApp() {
     { id: 'confirmed', label: 'Confirmed Bookings', icon: CheckCircle2, badge: counts.confirmed },
     { id: 'cancelled', label: 'Cancelled Bookings', icon: XCircle, badge: counts.cancelled },
     { id: 'gallery', label: 'Manage Gallery', icon: ImagePlus },
+    { id: 'settings', label: 'Account Settings', icon: Settings },
   ];
 
   const handleSelectNav = (id: AdminSection) => {
@@ -683,6 +761,8 @@ export default function AdminApp() {
     setMobileNavOpen(false);
     setGalleryNotice('');
     setGalleryError('');
+    setAccountError('');
+    setAccountSuccess('');
   };
 
   const renderBookingsTable = (rows: BookingRecord[], emptyText: string) => {
@@ -866,7 +946,11 @@ export default function AdminApp() {
                 Saniya Mehendi Art
               </div>
               <h1 className="font-serif text-lg sm:text-xl tracking-[0.1em] text-[#354B35] uppercase truncate">
-                {activeSection === 'gallery' ? 'Manage Gallery' : 'Admin Dashboard'}
+                {activeSection === 'gallery'
+                  ? 'Manage Gallery'
+                  : activeSection === 'settings'
+                    ? 'Account Settings'
+                    : 'Admin Dashboard'}
               </h1>
             </div>
           </div>
@@ -1193,6 +1277,122 @@ export default function AdminApp() {
                   </div>
                 )}
               </div>
+            </div>
+          )}
+
+          {/* ACCOUNT SETTINGS VIEW */}
+          {activeSection === 'settings' && (
+            <div className="max-w-xl bg-white border border-[#241B15]/15 p-6 space-y-5">
+              <div className="border-b border-[#241B15]/15 pb-4">
+                <h2 className="font-serif text-base tracking-[0.12em] text-[#354B35] uppercase">
+                  Change Admin Login Info
+                </h2>
+                <p className="text-xs text-[#6C533D] mt-1">
+                  Update your admin email address and/or password directly here. Your current password is required to confirm changes.
+                </p>
+                {adminEmail && (
+                  <p className="text-xs text-[#354B35] mt-2">
+                    Current Admin Email: <strong>{adminEmail}</strong>
+                  </p>
+                )}
+              </div>
+
+              {accountError && (
+                <div className="bg-[#FDECEC] border border-[#B91C1C] px-4 py-3 text-sm text-[#9B2C2C]">
+                  {accountError}
+                </div>
+              )}
+              {accountSuccess && (
+                <div className="bg-[#E6F2EA] border border-[#354B35] px-4 py-3 text-sm text-[#24452B]">
+                  {accountSuccess}
+                </div>
+              )}
+
+              <form onSubmit={handleUpdateAccount} className="space-y-4" noValidate>
+                <div>
+                  <label htmlFor="acct-current-pwd" className="block text-[11px] tracking-[0.14em] text-[#354B35] uppercase mb-1.5">
+                    Current Password *
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="acct-current-pwd"
+                      type={showAccountPwds ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      value={currentPwdInput}
+                      onChange={(e) => setCurrentPwdInput(e.target.value)}
+                      placeholder="Enter your current password"
+                      className="w-full border border-[#241B15]/25 bg-[#F7F2EF]/40 pl-3.5 pr-10 py-2.5 text-sm text-[#241B15] focus:outline-none focus:border-[#354B35]"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowAccountPwds((v) => !v)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6C533D] hover:text-[#354B35] p-1"
+                      aria-label={showAccountPwds ? 'Hide passwords' : 'Show passwords'}
+                    >
+                      {showAccountPwds ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="acct-new-email" className="block text-[11px] tracking-[0.14em] text-[#354B35] uppercase mb-1.5">
+                    New Admin Email (optional)
+                  </label>
+                  <input
+                    id="acct-new-email"
+                    type="email"
+                    autoComplete="email"
+                    value={newEmailInput}
+                    onChange={(e) => setNewEmailInput(e.target.value)}
+                    placeholder="name@gmail.com"
+                    className="w-full border border-[#241B15]/25 bg-[#F7F2EF]/40 px-3.5 py-2.5 text-sm text-[#241B15] focus:outline-none focus:border-[#354B35]"
+                  />
+                  <p className="text-[11px] text-[#6C533D] mt-1">
+                    Must be a valid email address format (for example, name@gmail.com).
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="acct-new-pwd" className="block text-[11px] tracking-[0.14em] text-[#354B35] uppercase mb-1.5">
+                    New Password (optional)
+                  </label>
+                  <input
+                    id="acct-new-pwd"
+                    type={showAccountPwds ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={newPwdInput}
+                    onChange={(e) => setNewPwdInput(e.target.value)}
+                    placeholder="Minimum 8 characters"
+                    className="w-full border border-[#241B15]/25 bg-[#F7F2EF]/40 px-3.5 py-2.5 text-sm text-[#241B15] focus:outline-none focus:border-[#354B35]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="acct-confirm-pwd" className="block text-[11px] tracking-[0.14em] text-[#354B35] uppercase mb-1.5">
+                    Confirm New Password
+                  </label>
+                  <input
+                    id="acct-confirm-pwd"
+                    type={showAccountPwds ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={confirmNewPwdInput}
+                    onChange={(e) => setConfirmNewPwdInput(e.target.value)}
+                    placeholder="Re-enter new password"
+                    className="w-full border border-[#241B15]/25 bg-[#F7F2EF]/40 px-3.5 py-2.5 text-sm text-[#241B15] focus:outline-none focus:border-[#354B35]"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={accountBusy}
+                    className="px-5 py-2.5 bg-[#354B35] hover:bg-[#6C533D] disabled:opacity-60 text-[#F7F2EF] text-xs tracking-[0.14em] uppercase transition-colors"
+                  >
+                    {accountBusy ? 'Saving…' : 'Save Account Changes'}
+                  </button>
+                </div>
+              </form>
             </div>
           )}
         </main>

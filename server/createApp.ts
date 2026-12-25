@@ -747,6 +747,107 @@ export function createApiApp() {
     res.json({ email: req.adminEmail });
   });
 
+  // Update the currently signed-in admin's email and/or password (requires current password)
+  app.post('/api/admin/auth/account', requireAdmin, async (req: AuthedRequest, res: Response) => {
+    if (!checkRateLimit('admin-account-update', req.ip || 'local', 10, 5 * 60 * 1000)) {
+      res.status(429).json({ error: 'Too many attempts. Please wait a few minutes.' });
+      return;
+    }
+
+    try {
+      const currentEmail = (req.adminEmail || '').trim().toLowerCase();
+      const userId = req.adminUserId || '';
+      const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
+      const newEmailRaw = sanitizeText(req.body?.newEmail, 160).toLowerCase();
+      const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+
+      if (!currentPassword) {
+        res.status(400).json({ error: 'Please enter your current password to confirm changes.' });
+        return;
+      }
+
+      const changingEmail = Boolean(newEmailRaw && newEmailRaw !== currentEmail);
+      const changingPassword = Boolean(newPassword);
+
+      if (!changingEmail && !changingPassword) {
+        res.status(400).json({ error: 'Enter a new email address or a new password to update.' });
+        return;
+      }
+
+      if (changingEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(newEmailRaw)) {
+        res.status(400).json({ error: 'Please enter a valid email address (for example, name@gmail.com).' });
+        return;
+      }
+
+      if (changingPassword && newPassword.length < 8) {
+        res.status(400).json({ error: 'New password must be at least 8 characters long.' });
+        return;
+      }
+
+      // Verify the caller knows the current password before allowing credential changes
+      const supabase = createClient(req, res);
+      const { error: verifyError } = await supabase.auth.signInWithPassword({
+        email: currentEmail,
+        password: currentPassword,
+      });
+
+      if (verifyError) {
+        res.status(401).json({ error: 'Current password is incorrect.' });
+        return;
+      }
+
+      const supabaseAdmin = createAdminClient();
+      const updatePayload: { email?: string; email_confirm?: boolean; password?: string } = {};
+      if (changingEmail) {
+        updatePayload.email = newEmailRaw;
+        updatePayload.email_confirm = true;
+      }
+      if (changingPassword) {
+        updatePayload.password = newPassword;
+      }
+
+      const { data: updatedUser, error: updateError } = await supabaseAdmin.auth.admin.updateUserById(
+        userId,
+        updatePayload
+      );
+
+      if (updateError || !updatedUser?.user) {
+        res.status(400).json({
+          error: updateError?.message || 'Could not update admin account details.',
+        });
+        return;
+      }
+
+      const finalEmail = updatedUser.user.email || (changingEmail ? newEmailRaw : currentEmail);
+
+      if (changingEmail) {
+        await supabaseAdmin
+          .from('admins')
+          .update({ email: finalEmail })
+          .eq('user_id', userId);
+      }
+
+      // Refresh session token cleanly when credentials change
+      let nextToken: string | undefined;
+      const reLogin = await supabase.auth.signInWithPassword({
+        email: finalEmail,
+        password: changingPassword ? newPassword : currentPassword,
+      });
+      if (reLogin.data?.session?.access_token) {
+        nextToken = reLogin.data.session.access_token;
+      }
+
+      res.json({
+        ok: true,
+        email: finalEmail,
+        token: nextToken,
+        message: 'Admin login details updated successfully.',
+      });
+    } catch {
+      res.status(500).json({ error: 'Unable to update admin login details.' });
+    }
+  });
+
   // Protected admin bookings management
   app.get('/api/admin/bookings', requireAdmin, async (req: Request, res: Response) => {
     try {
