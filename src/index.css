@@ -553,6 +553,22 @@ select {
   pointer-events: none;
 }
 
+.orvel-oval-desc {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--secondary);
+  letter-spacing: 0.03em;
+  line-height: 1.38;
+  text-align: center;
+  text-transform: none;
+  pointer-events: none;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Categories view */
 .orvel-cat-words {
   position: absolute;
@@ -843,8 +859,12 @@ select {
 }
 
 .orvel-detail-copy {
-  letter-spacing: 0.13em;
-  line-height: 1.65;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--ink);
+  overflow-wrap: break-word;
 }
 
 .orvel-mini-ovals {

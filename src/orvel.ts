@@ -18,6 +18,7 @@ import {
   WIDE_SLOTS,
   computeMetrics,
   cssBezier,
+  getDesignDescription,
   getOrderedDesignIds,
   isTouchDevice,
   loadUserReviews,
@@ -601,8 +602,14 @@ export function createOrvelApp(root: HTMLElement): () => void {
   const rule2 = document.createElement('div');
   rule2.className = 'orvel-detail-rule';
 
+  const descBlock = document.createElement('div');
+  const descHeading = document.createElement('div');
+  descHeading.className = 'orvel-detail-heading';
+  descHeading.textContent = 'DESCRIPTION';
   const copyEl = document.createElement('div');
   copyEl.className = 'orvel-detail-copy orvel-detail-swap';
+  descBlock.appendChild(descHeading);
+  descBlock.appendChild(copyEl);
 
   // Customers never see gallery delete/admin controls
 
@@ -657,7 +664,7 @@ export function createOrvelApp(root: HTMLElement): () => void {
   detailCol.appendChild(rule1);
   detailCol.appendChild(placementBlock);
   detailCol.appendChild(rule2);
-  detailCol.appendChild(copyEl);
+  detailCol.appendChild(descBlock);
   detailCol.appendChild(miniOvalsRow);
   detailCol.appendChild(craftBlock);
   detailCol.appendChild(apptBlock);
@@ -1200,10 +1207,11 @@ export function createOrvelApp(root: HTMLElement): () => void {
       } else {
         for (let i = 0; i < count; i++) {
           const baseSlot = WIDE_SLOTS[i % WIDE_SLOTS.length];
-          const pageOffset = Math.floor(i / WIDE_SLOTS.length) * (1740 * m.u);
+          const rowInPage = baseSlot.row;
+          const pageOffset = Math.floor(i / WIDE_SLOTS.length) * (1880 * m.u);
           rects.push({
             cx: baseSlot.x * m.X,
-            cy: baseSlot.y * m.u - m.prodLineY + pageOffset,
+            cy: baseSlot.y * m.u - m.prodLineY + rowInPage * (46 * m.u) + pageOffset,
             w: baseSlot.w * m.u,
             h: baseSlot.h * m.u,
             row: baseSlot.row + Math.floor(i / WIDE_SLOTS.length) * 3,
@@ -1211,7 +1219,7 @@ export function createOrvelApp(root: HTMLElement): () => void {
           });
         }
       }
-      const maxBottom = rects.reduce((acc, r) => Math.max(acc, r.cy + r.h / 2 + m.priceOffset + 24), 0);
+      const maxBottom = rects.reduce((acc, r) => Math.max(acc, r.cy + r.h / 2 + m.priceOffset + 64), 0);
       return {
         rects,
         canvasHeight: Math.max(m.H - m.prodLineY, maxBottom + m.filterBottomY + m.filterBtnH + 80 * m.u),
@@ -1222,7 +1230,7 @@ export function createOrvelApp(root: HTMLElement): () => void {
       const cols = [0.18 * m.W, 0.5 * m.W, 0.82 * m.W];
       const ovalW = 0.275 * m.W;
       const ovalH = ovalW * 1.42;
-      const rowStep = ovalH + 92;
+      const rowStep = ovalH + 132;
       const startY = 86 + ovalH / 2;
 
       if (count === 1) {
@@ -1235,14 +1243,14 @@ export function createOrvelApp(root: HTMLElement): () => void {
           rects.push({ cx: cols[col], cy: startY + row * rowStep + colOffset, w: ovalW, h: ovalH, row, col });
         }
       }
-      const maxBottom = rects.reduce((acc, r) => Math.max(acc, r.cy + r.h / 2 + m.priceOffset + 24), 0);
+      const maxBottom = rects.reduce((acc, r) => Math.max(acc, r.cy + r.h / 2 + m.priceOffset + 64), 0);
       return { rects, canvasHeight: Math.max(m.H - m.prodLineY, maxBottom + m.filterBottomY + m.filterBtnH + 72) };
     }
 
     const cols = [0.26 * m.W, 0.74 * m.W];
     const ovalW = 0.42 * m.W;
     const ovalH = ovalW * 1.42;
-    const rowStep = ovalH + 78;
+    const rowStep = ovalH + 116;
     const startY = 76 + ovalH / 2;
 
     if (count === 1) {
@@ -1255,7 +1263,7 @@ export function createOrvelApp(root: HTMLElement): () => void {
         rects.push({ cx: cols[col], cy: startY + row * rowStep + colOffset, w: ovalW, h: ovalH, row, col });
       }
     }
-    const maxBottom = rects.reduce((acc, r) => Math.max(acc, r.cy + r.h / 2 + m.priceOffset + 24), 0);
+    const maxBottom = rects.reduce((acc, r) => Math.max(acc, r.cy + r.h / 2 + m.priceOffset + 64), 0);
     return { rects, canvasHeight: Math.max(m.H - m.prodLineY, maxBottom + m.filterBottomY + m.filterBtnH + 64) };
   }
 
@@ -1582,11 +1590,7 @@ export function createOrvelApp(root: HTMLElement): () => void {
       placementList.appendChild(s);
     });
 
-    copyEl.innerHTML = '';
-    design.copy.forEach((line, idx) => {
-      copyEl.appendChild(document.createTextNode(line));
-      if (idx < design.copy.length - 1) copyEl.appendChild(document.createElement('br'));
-    });
+    copyEl.textContent = getDesignDescription(design);
 
     miniOvalBtns.forEach((b, idx) => {
       b.setAttribute('aria-pressed', SMALL_OVAL_IDS[idx] === did ? 'true' : 'false');
@@ -1641,6 +1645,8 @@ export function createOrvelApp(root: HTMLElement): () => void {
       placementLabel.style.fontSize = '11px';
       placementLabel.style.marginBottom = '10px';
       placementList.style.fontSize = `${Math.max(12, 14 * m.u)}px`;
+      descHeading.style.fontSize = '11px';
+      descHeading.style.marginBottom = '10px';
 
       miniOvalsRow.style.gap = `${14 * m.u}px`;
       const miniW = Math.max(44, 72 * m.u);
@@ -1700,6 +1706,8 @@ export function createOrvelApp(root: HTMLElement): () => void {
       placementLabel.style.fontSize = '11px';
       placementLabel.style.marginBottom = '8px';
       placementList.style.fontSize = '13px';
+      descHeading.style.fontSize = '11px';
+      descHeading.style.marginBottom = '8px';
 
       const maxMiniRow = m.W - m.sideMargin * 2;
       const gap = isTablet ? 14 : 10;
@@ -1721,6 +1729,7 @@ export function createOrvelApp(root: HTMLElement): () => void {
 
     detailCatHeading.style.opacity = '1';
     placementList.style.opacity = '1';
+    descHeading.style.opacity = '1';
     copyEl.style.opacity = '1';
     detailOval.setDesignImmediate(design);
   }

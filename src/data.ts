@@ -103,7 +103,16 @@ function wrapDescriptionLines(text: string): string[] {
     }
   }
   if (cur) lines.push(cur);
-  return lines.slice(0, 4);
+  return lines;
+}
+
+export function getDesignDescription(design: DesignDef): string {
+  const raw = (design.description ?? '').trim();
+  if (raw) return raw;
+  const joined = design.copy.join(' ').trim();
+  if (!joined) return 'Handcrafted Mehendi design by Saniya Mehendi Art.';
+  const lower = joined.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
 export function mapGalleryApiToDesigns(items: GalleryApiItem[]): DesignDef[] {
@@ -121,6 +130,7 @@ export function mapGalleryApiToDesigns(items: GalleryApiItem[]): DesignDef[] {
       tags,
       placements: tags.slice(0, 3),
       copy: wrapDescriptionLines(item.description),
+      description: (item.description || 'Handcrafted Mehendi design by Saniya Mehendi Art.').trim(),
       frontUrl: item.image_url,
       backUrl: item.back_url || item.image_url,
       zoom: typeof item.zoom === 'number' ? item.zoom : 1.04,
@@ -211,6 +221,7 @@ export interface DesignDef {
   tags: string[]; // matches GALLERY_FILTERS labels
   placements: string[];
   copy: string[];
+  description?: string;
   frontUrl: string;
   backUrl: string;
   zoom: number;

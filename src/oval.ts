@@ -3,6 +3,7 @@ import {
   DesignDef,
   flipEaseIn,
   flipEaseOut,
+  getDesignDescription,
   invFlipEaseIn,
   invFlipEaseOut,
   makeBezier,
@@ -42,6 +43,7 @@ export class OvalNode {
   readonly familyMask: HTMLDivElement;
   readonly familyEl: HTMLSpanElement;
   readonly labelEl: HTMLDivElement;
+  readonly descEl: HTMLDivElement;
 
   design: DesignDef;
   width = 200;
@@ -171,8 +173,12 @@ export class OvalNode {
     this.labelEl = document.createElement('div');
     this.labelEl.className = 'orvel-oval-price';
     this.labelEl.setAttribute('aria-hidden', 'true');
+    this.descEl = document.createElement('div');
+    this.descEl.className = 'orvel-oval-desc';
+    this.descEl.setAttribute('aria-hidden', 'true');
     this.el.appendChild(this.btn);
     this.el.appendChild(this.labelEl);
+    this.el.appendChild(this.descEl);
 
     if (this.alwaysShowName) {
       this.nameP = 1;
@@ -241,6 +247,7 @@ export class OvalNode {
     this.textPathEl.textContent = design.name;
     this.familyEl.textContent = design.family.toUpperCase();
     this.labelEl.textContent = design.label;
+    this.descEl.textContent = getDesignDescription(design);
 
     this.frontLayer.style.backgroundImage = `url("${design.frontUrl}")`;
     this.frontLayer.style.backgroundSize = 'cover';
@@ -384,6 +391,7 @@ export class OvalNode {
 
     if (!this.showLabel || this.labelPlacement === 'none') {
       this.labelEl.style.display = 'none';
+      this.descEl.style.display = 'none';
     } else {
       this.labelEl.style.display = 'block';
       this.labelEl.style.fontSize = `${this.labelFontSize}px`;
@@ -392,16 +400,27 @@ export class OvalNode {
         this.labelEl.style.right = 'auto';
         this.labelEl.style.top = `${h + this.labelOffset}px`;
         this.labelEl.style.transform = 'translate(-50%, -50%)';
+
+        const descWidth = Math.max(140, Math.min(w * 1.04, 286));
+        const descFontSize = w < 190 ? 10 : 11;
+        this.descEl.style.display = '-webkit-box';
+        this.descEl.style.width = `${Math.round(descWidth)}px`;
+        this.descEl.style.fontSize = `${descFontSize}px`;
+        this.descEl.style.left = '50%';
+        this.descEl.style.top = `${h + this.labelOffset + Math.round(this.labelFontSize * 0.5) + 7}px`;
+        this.descEl.style.transform = 'translateX(-50%)';
       } else if (this.labelPlacement === 'inner-right') {
         this.labelEl.style.left = `${w + 12}px`;
         this.labelEl.style.right = 'auto';
         this.labelEl.style.top = `${cy}px`;
         this.labelEl.style.transform = 'translateY(-50%)';
+        this.descEl.style.display = 'none';
       } else if (this.labelPlacement === 'inner-left') {
         this.labelEl.style.right = `${w + 12}px`;
         this.labelEl.style.left = 'auto';
         this.labelEl.style.top = `${cy}px`;
         this.labelEl.style.transform = 'translateY(-50%)';
+        this.descEl.style.display = 'none';
       }
     }
   }
